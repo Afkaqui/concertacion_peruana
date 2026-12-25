@@ -23,7 +23,7 @@ export default function Cabecera() {
       {/* Una sola fila también en móvil. Apilada ocupaba 125 px de 844 —el 15%
           del viewport— de forma permanente por ser fija, y el tráfico llega
           sobre todo desde TikTok en móvil (RNF-01). */}
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-2 sm:gap-6 sm:px-5 sm:py-3">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:gap-6 sm:px-6 sm:py-3">
         <Link
           href="/"
           className="flex min-h-11 items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
@@ -33,6 +33,7 @@ export default function Cabecera() {
             alt=""
             width={384}
             height={384}
+            sizes="36px"
             className="h-9 w-9 shrink-0"
           />
           <span className="hidden font-serif text-base leading-tight font-semibold text-verde-profundo sm:inline">

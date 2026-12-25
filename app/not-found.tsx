@@ -29,6 +29,7 @@ export default function NotFound() {
               alt=""
               width={384}
               height={384}
+              sizes="80px"
               className="h-full w-full object-contain"
             />
           </div>

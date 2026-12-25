@@ -170,8 +170,8 @@ export const FOTOS_PERU: Actividad[] = CREDITOS.map((c) => ({
   alt: `${c.titulo}: ${c.pie}`,
   titulo: c.titulo,
   lugar: c.pie,
-  ancho: 1400,
-  alto: 933,
+  ancho: 1800,
+  alto: 1200,
   // Solo cuando la licencia exige atribución (el script deja `autor` vacío si no)
   ...(c.autor
     ? { credito: { autor: c.autor, licencia: c.licencia, pagina: c.pagina } }

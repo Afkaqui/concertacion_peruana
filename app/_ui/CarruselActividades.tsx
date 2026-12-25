@@ -170,7 +170,8 @@ export default function CarruselActividades({
                 alt={a.alt}
                 width={a.ancho}
                 height={a.alto}
-                loading={i === 0 ? "eager" : "lazy"}
+                sizes="(min-width: 1024px) 450px, (min-width: 640px) 60vw, 85vw"
+                loading="lazy"
                 className="aspect-[3/2] w-full object-cover"
               />
               <figcaption className="p-5">

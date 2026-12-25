@@ -48,7 +48,7 @@ FOTOS = [
     ("sierra", "Colca Canyon, Chivay, Peru (Unsplash).jpg",
      "Sierra", "Cañón del Colca, Arequipa."),
     ("andes", "Mountain valley in the Andes (Unsplash).jpg",
-     "Territorio", "Valle andino."),
+     "Territorio", "Nevado Salcantay, Cusco."),
     ("campo", "Urubamba Province, Peru (Unsplash).jpg",
      "Diversidad", "Maíces nativos del valle de Urubamba, Cusco."),
     ("costa", "La Marina Lighthouse cliffside (Unsplash).jpg",
@@ -56,7 +56,11 @@ FOTOS = [
 
     # ── FOTOS ADICIONALES ───────────────────────────────────────────────
     #
-    # Solo tres. Se intentaron seis y la mitad hubo que descartarlas DESPUES de
+    # SOLO FOTOS TOMADAS EN PERU, comprobado con las coordenadas o categorias de
+    # Commons y no con el titulo: "Lake Titicaca (Unsplash).jpg" estuvo publicada
+    # y era del lado BOLIVIANO del lago.
+    #
+    # Se intentaron seis y la mitad hubo que descartarlas DESPUES de
     # abrirlas, porque el nombre del archivo en Commons no describe la foto:
     #
     #   "Rainbow Mountain Peru.jpg"            -> llena de turistas con rostro
@@ -68,11 +72,12 @@ FOTOS = [
     # De ahi la regla del proyecto: ABRIR CADA IMAGEN Y MIRARLA antes de
     # publicarla. El titulo no es la foto.
     ("aereo-cordillera", "Lima, Peru (Unsplash).jpg",
-     "Territorio", "Cordillera desde el aire."),
+     "Territorio", "Cordillera de los Andes desde el aire."),
     ("piedra-inca", "Mountainside Ruins (Unsplash).jpg",
-     "Herencia", "Ruinas en ladera andina."),
-    ("brote", "Lake Titicaca (Unsplash).jpg",
-     "Crecimiento", "Detalle vegetal."),
+     "Herencia", "Camino Inca, Cusco."),
+    # Confluencia de los rios Tambo y Urubamba, donde nace el Ucayali.
+    ("selva", "Atalaya (Peru) Rios Tambo+Ucayali.jpg",
+     "Selva", "Confluencia del Tambo y el Urubamba, Atalaya, Ucayali."),
 ]
 
 # Portadas de sección: una imagen ancha por página, en public/portadas/
@@ -147,7 +152,7 @@ def metadatos(titulo):
     return m
 
 
-def recortar_3x2(img, ancho=1400):
+def recortar_3x2(img, ancho=1800):
     w, h = img.size
     objetivo = 3 / 2
     if w / h > objetivo:            # demasiado ancha: recorta a los lados
@@ -178,7 +183,7 @@ def main():
             datos = urllib.request.urlopen(req, timeout=90).read()
             img = recortar_3x2(Image.open(io.BytesIO(datos)).convert("RGB"))
 
-        # Presupuesto por imagen: baja la calidad hasta entrar en 260 KB.
+        # Presupuesto por imagen: baja la calidad hasta entrar en 420 KB.
         # Una fuente ruidosa puede pesar el doble que otra a igual calidad, así
         # que fijar un número fijo de calidad no acota el peso (RNF-02).
         destino = os.path.join(SALIDA, f"{nombre}.jpg")
@@ -186,7 +191,7 @@ def main():
             for q in (74, 68, 62, 56, 50):
                 img.save(destino, "JPEG", quality=q, optimize=True, progressive=True)
                 peso = os.path.getsize(destino)
-                if peso <= 260_000:
+                if peso <= 420_000:
                     break
         total += peso
 

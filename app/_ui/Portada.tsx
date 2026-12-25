@@ -39,8 +39,9 @@ export default function Portada({
         alt=""
         width={1600}
         height={686}
+        sizes="100vw"
         priority
-        className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+        className="portada-foto absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
       />
 
       <div className="mx-auto w-full max-w-3xl px-6 py-16 text-center sm:py-24">

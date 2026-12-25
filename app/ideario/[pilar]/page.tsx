@@ -67,7 +67,7 @@ export default async function PaginaPilar({
       </Seccion>
 
       <Seccion titulo="Qué significa en la práctica">
-        <Revelar as="ul" escalonado={80} className="grid gap-3">
+        <Revelar as="ul" className="grid gap-3">
           {p.practica.map((t, n) => (
             <li
               key={n}

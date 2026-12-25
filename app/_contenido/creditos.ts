@@ -31,7 +31,7 @@ export const CREDITOS: Credito[] = [
   {
     "nombre": "andes",
     "titulo": "Territorio",
-    "pie": "Valle andino.",
+    "pie": "Nevado Salcantay, Cusco.",
     "autor": "",
     "licencia": "CC0",
     "pagina": "https://commons.wikimedia.org/wiki/File%3AMountain%20valley%20in%20the%20Andes%20%28Unsplash%29.jpg"
@@ -55,7 +55,7 @@ export const CREDITOS: Credito[] = [
   {
     "nombre": "aereo-cordillera",
     "titulo": "Territorio",
-    "pie": "Cordillera desde el aire.",
+    "pie": "Cordillera de los Andes desde el aire.",
     "autor": "",
     "licencia": "CC0",
     "pagina": "https://commons.wikimedia.org/wiki/File%3ALima%2C%20Peru%20%28Unsplash%29.jpg"
@@ -63,17 +63,17 @@ export const CREDITOS: Credito[] = [
   {
     "nombre": "piedra-inca",
     "titulo": "Herencia",
-    "pie": "Ruinas en ladera andina.",
+    "pie": "Camino Inca, Cusco.",
     "autor": "",
     "licencia": "CC0",
     "pagina": "https://commons.wikimedia.org/wiki/File%3AMountainside%20Ruins%20%28Unsplash%29.jpg"
   },
   {
-    "nombre": "brote",
-    "titulo": "Crecimiento",
-    "pie": "Detalle vegetal.",
+    "nombre": "selva",
+    "titulo": "Selva",
+    "pie": "Confluencia del Tambo y el Urubamba, Atalaya, Ucayali.",
     "autor": "",
-    "licencia": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File%3ALake%20Titicaca%20%28Unsplash%29.jpg"
+    "licencia": "Public domain",
+    "pagina": "https://commons.wikimedia.org/wiki/File%3AAtalaya%20%28Peru%29%20Rios%20Tambo%2BUcayali.jpg"
   }
 ];

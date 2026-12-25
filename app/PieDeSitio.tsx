@@ -48,6 +48,7 @@ export default function PieDeSitio() {
                 alt=""
                 width={192}
                 height={192}
+                sizes="64px"
                 className="h-12 w-12 shrink-0"
               />
               <div>

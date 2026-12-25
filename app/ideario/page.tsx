@@ -38,7 +38,7 @@ export default function IdearioIndice() {
       />
 
       <Seccion>
-        <Revelar as="ul" escalonado={70} className="grid gap-4 sm:grid-cols-2">
+        <Revelar as="ul" className="grid gap-4 sm:grid-cols-2">
           {IDEARIO.map((p, i) => (
             <li key={p.slug}>
               <Link
@@ -53,6 +53,7 @@ export default function IdearioIndice() {
                     alt=""
                     width={640}
                     height={280}
+                    sizes="(min-width: 640px) 352px, 100vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                   <span

@@ -36,7 +36,7 @@ export default function Actualidad() {
 
       {hay ? (
         <Seccion>
-          <Revelar as="ol" escalonado={80} className="grid gap-5">
+          <Revelar as="ol" className="grid gap-5">
             {PUBLICACIONES.map((p) => {
               const red = REDES_INFO[p.red];
               return (
@@ -50,6 +50,7 @@ export default function Actualidad() {
                       alt=""
                       width={900}
                       height={600}
+                      sizes="(min-width: 640px) 720px, 100vw"
                       loading="lazy"
                       /* self-start y proporción fija en TODOS los tamaños:
                          en una fila flex la imagen se estira a la altura de la
