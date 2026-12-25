@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Seccion, Ancla } from "../../_ui/Pagina";
 import { IDEARIO, porSlug } from "../../_contenido/ideario";
 import { metadataDe } from "../../_contenido/rutas";
-import Migas from "../../_ui/Migas";
 import Portada from "../../_ui/Portada";
 import Revelar from "../../_ui/Revelar";
 
@@ -46,63 +45,58 @@ export default async function PaginaPilar({
   const siguiente = IDEARIO[(i + 1) % IDEARIO.length];
 
   return (
-    <div className="flex-1 bg-verde-claro pb-16">
-      <Migas path={`/ideario/${p.slug}`} />
+    <div className="flex-1 bg-white">
       {/* Una foto por pilar, no su tarjeta de cita: esa lleva la misma frase
           que el <Ancla> de abajo y se leería dos veces */}
       <Portada
+        path={`/ideario/${p.slug}`}
         src={PORTADAS_PILAR[i % PORTADAS_PILAR.length]}
-        antetitulo={`Ideario · ${i + 1} de 6`}
+        antetitulo={`Pilar ${i + 1} de 6`}
         titulo={p.nombre}
       />
 
-      <Seccion>
+      <Seccion tono="claro">
         <Ancla>«{p.ancla}»</Ancla>
+      </Seccion>
 
-        <div className="mt-8 grid gap-5 text-lg text-grafito">
+      <Seccion titulo="Qué afirmamos">
+        <div className="grid gap-6 text-xl leading-relaxed text-grafito">
           {p.parrafos.map((t, n) => (
             <p key={n}>{t}</p>
           ))}
         </div>
       </Seccion>
 
-      <Seccion titulo="Qué significa en la práctica">
-        <Revelar as="ul" className="grid gap-3">
+      <Seccion titulo="Qué significa en la práctica" tono="claro">
+        <Revelar as="ul" className="border-b border-verde-profundo/25">
           {p.practica.map((t, n) => (
-            <li
-              key={n}
-              className="flex gap-3 rounded-xl border border-verde/15 bg-white p-4"
-            >
-              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-verde" />
-              <span className="text-gris-medio">{t}</span>
+            <li key={n} className="border-t border-verde-profundo/25 py-5 text-lg text-grafito">
+              {t}
             </li>
           ))}
         </Revelar>
       </Seccion>
 
       {/* Se lee como recorrido, no como archivo (doc. 02 §4.4) */}
-      <Seccion>
-        <Link
-          href={`/ideario/${siguiente.slug}`}
-          className="group flex flex-col rounded-2xl border border-verde/15 bg-white p-6 transition-colors hover:border-verde/40 focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
-        >
-          <span className="text-[13px] font-semibold tracking-[0.18em] text-verde-profundo uppercase">
-            Siguiente pilar
-          </span>
-          <span className="mt-2 font-serif text-xl font-semibold text-verde-profundo group-hover:underline">
-            {siguiente.nombre} →
-          </span>
-        </Link>
-
-        <p className="mt-5 text-center">
+      <nav aria-label="Más pilares" className="bg-grafito text-white">
+        <div className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20">
+          <Link
+            href={`/ideario/${siguiente.slug}`}
+            className="group block focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            <span className="text-lg">Siguiente pilar</span>
+            <span className="mt-2 block font-serif text-4xl leading-[1.05] font-semibold tracking-tight text-balance underline-offset-8 group-hover:underline sm:text-6xl">
+              {siguiente.nombre}
+            </span>
+          </Link>
           <Link
             href="/ideario"
-            className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-verde-profundo underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="mt-8 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
             Ver los seis pilares
           </Link>
-        </p>
-      </Seccion>
+        </div>
+      </nav>
     </div>
   );
 }

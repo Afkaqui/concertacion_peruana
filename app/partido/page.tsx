@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "../_ui/Enlace";
-import { Seccion, Aviso } from "../_ui/Pagina";
+import { Seccion, Aviso, BOTON, BOTON_LINEA, ENFOQUE } from "../_ui/Pagina";
 import { PILARES } from "../_contenido/institucional";
 import { metadataDe } from "../_contenido/rutas";
 import Portada from "../_ui/Portada";
-import Migas from "../_ui/Migas";
+import Revelar from "../_ui/Revelar";
 
 /**
  * Subpágina del Partido de la Concertación Peruana.
@@ -26,85 +26,82 @@ const PILAR_INSTITUCIONAL = PILARES[0];
 
 export default function Partido() {
   return (
-    <div className="flex-1 bg-verde-claro pb-16">
-      <Migas path="/partido" />
+    <div className="flex-1 bg-white">
       <Portada
+        path="/partido"
         src="/portadas/partido.jpg"
-        antetitulo="Proyecto político"
         titulo="Partido de la Concertación Peruana"
         entradilla="La expresión política del trabajo que venimos construyendo desde la Asociación de la Concertación Peruana."
       />
 
       {/* Aviso de estado. Va arriba y sin rodeos: es lo primero que un
           periodista, una autoridad electoral o un ciudadano necesita saber. */}
-      <Seccion>
         <Aviso etiqueta="Estado actual">
-          <p className="text-lg text-grafito">
+          <p className="text-2xl leading-snug">
             El Partido de la Concertación Peruana se encuentra{" "}
             <strong className="font-semibold">en proceso de constitución</strong>.
             Su inscripción y consolidación formal es uno de los objetivos
             estratégicos de la Asociación, no un hecho consumado.
           </p>
-          <p className="mt-3 text-gris-medio">
+          <p className="mt-4 text-lg">
             Mientras ese proceso avanza, la Asociación de la Concertación
             Peruana es la organización que desarrolla la base doctrinaria,
             programática y territorial del proyecto.
           </p>
         </Aviso>
-      </Seccion>
 
       <Seccion titulo="Qué nos proponemos">
-        <p className="text-lg text-grafito">
+        <p className="text-xl leading-relaxed text-grafito">
           Un partido humanista teísta, democrático participativo, concertador y
           fraterno, conformado por la unión de los peruanos de buena voluntad
           comprometidos con un cambio generacional de pensamiento y acción, para
           construir un Perú líder en Latinoamérica.
         </p>
 
-        <div className="mt-8 grid gap-4">
+        <Revelar className="mt-10 border-b border-verde-profundo/25">
           {PILAR_INSTITUCIONAL.objetivos.map((o) => (
             <article
               key={o.titulo}
-              className="rounded-2xl border border-verde/15 bg-white p-6"
+              className="grid gap-x-10 gap-y-2 border-t border-verde-profundo/25 py-7 sm:grid-cols-[15rem_1fr]"
             >
-              <h3 className="font-semibold text-grafito">{o.titulo}</h3>
-              <p className="mt-2 text-gris-medio">{o.texto}</p>
+              <h3 className="font-serif text-xl leading-snug font-semibold text-verde-profundo">
+                {o.titulo}
+              </h3>
+              <p className="text-gris-medio">{o.texto}</p>
             </article>
           ))}
-        </div>
+        </Revelar>
       </Seccion>
 
-      <Seccion titulo="Sobre qué se construye">
+      <Seccion titulo="Sobre qué se construye" tono="claro">
         <p className="text-gris-medio">
           El proyecto no parte de cero: se sostiene sobre una doctrina ya
           formulada y sobre una propuesta institucional con objetivos definidos.
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <Link
-            href="/ideario"
-            className="group rounded-2xl border border-verde/15 bg-white p-6 transition-colors hover:border-verde/40 focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            <h3 className="font-serif text-xl font-semibold text-verde-profundo group-hover:underline">
-              Nuestro Ideario →
-            </h3>
-            <p className="mt-2 text-gris-medio">
-              Los seis pilares doctrinarios que orientan cada decisión.
-            </p>
-          </Link>
-
-          <Link
-            href="/institucional"
-            className="group rounded-2xl border border-verde/15 bg-white p-6 transition-colors hover:border-verde/40 focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            <h3 className="font-serif text-xl font-semibold text-verde-profundo group-hover:underline">
-              Propuesta institucional →
-            </h3>
-            <p className="mt-2 text-gris-medio">
-              Visión, misión y los cuatro pilares estratégicos.
-            </p>
-          </Link>
-        </div>
+        <ul className="mt-8 border-b border-verde-profundo/25">
+          {[
+            {
+              href: "/ideario",
+              t: "Nuestro Ideario",
+              d: "Los seis pilares doctrinarios que orientan cada decisión.",
+            },
+            {
+              href: "/institucional",
+              t: "Propuesta institucional",
+              d: "Visión, misión y los cuatro pilares estratégicos.",
+            },
+          ].map((x) => (
+            <li key={x.href} className="border-t border-verde-profundo/25">
+              <Link href={x.href} className={`group block py-6 ${ENFOQUE}`}>
+                <h3 className="font-serif text-3xl font-semibold tracking-tight text-verde-profundo underline-offset-8 group-hover:underline">
+                  {x.t}
+                </h3>
+                <p className="mt-1 text-gris-medio">{x.d}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Seccion>
 
       {/* PENDIENTE (doc. 02 §1.4): cuando se confirmen el WhatsApp y el correo
@@ -120,7 +117,7 @@ export default function Partido() {
             href="https://www.facebook.com/p/Partido-De-La-Concertaci%C3%B3n-Peruana-61582546580948/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-verde-profundo px-6 font-medium text-white transition-colors hover:bg-grafito focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
+            className={BOTON}
           >
             Escríbenos en Facebook
           </a>
@@ -128,7 +125,7 @@ export default function Partido() {
             href="https://www.instagram.com/partidodelaconcertacionperuana/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full border border-verde/40 px-6 font-medium text-verde-profundo transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
+            className={BOTON_LINEA}
           >
             Instagram
           </a>

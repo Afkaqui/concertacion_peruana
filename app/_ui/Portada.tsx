@@ -1,63 +1,47 @@
 import Image from "next/image";
+import Migas from "./Migas";
 
 /**
- * Portada de sección: imagen panorámica con el título encima.
+ * Portada de sección: la foto manda y el título va encima, a la izquierda.
  *
- * ── POR QUÉ EL FONDO ESTÁ CONSTRUIDO ASÍ ─────────────────────────────────
+ * El velo (`.velo`, en globals.css) es denso donde hay texto y casi nada
+ * arriba. El color sólido va además en el propio <header>: si la foto tarda o
+ * falla, el texto blanco sigue siendo legible.
  *
- * El color sólido (`bg-grafito`) va en el propio <header>, y la foto encima
- * atenuada al 35%. No es estética, son dos requisitos a la vez:
- *
- *  1. Contraste real. Sobre un píxel BLANCO puro —cielos, nubes, nieve— el
- *     texto blanco necesita al menos un 65% de grafito debajo para alcanzar
- *     4.5:1. Con la foto al 35% queda en 4.75:1 en el peor caso posible, sea
- *     cual sea la imagen que se ponga (RNF-05).
- *
- *  2. Contraste verificable. Una capa absoluta separada deja a axe sin color
- *     de fondo que medir: recurre al ancestro más cercano —el verde claro de
- *     la página— y marca el blanco como ilegible aunque no lo sea. Con el
- *     color en el propio elemento, la herramienta mide lo que ve el usuario.
- *
- * La imagen es decorativa: el título va en el <h1>, así que `alt=""` evita que
- * un lector de pantalla lo anuncie dos veces.
+ * La imagen es decorativa (`alt=""`): el título ya está en el <h1>.
  */
 export default function Portada({
   src,
+  path,
   antetitulo,
   titulo,
   entradilla,
 }: {
   src: string;
+  path: string;
   antetitulo?: string;
   titulo: string;
   entradilla?: string;
 }) {
   return (
-    <header className="relative isolate overflow-hidden bg-grafito">
+    <header className="velo relative isolate flex min-h-[min(34rem,68svh)] flex-col justify-between overflow-hidden bg-grafito text-white">
       <Image
         src={src}
         alt=""
         width={1600}
         height={686}
-        sizes="100vw"
+        sizes="(max-aspect-ratio: 1/1) 160vw, 100vw"
         priority
-        className="portada-foto absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+        className="portada-foto absolute inset-0 -z-20 h-full w-full object-cover"
       />
+      <Migas path={path} />
 
-      <div className="mx-auto w-full max-w-3xl px-6 py-16 text-center sm:py-24">
-        {antetitulo && (
-          <p className="text-[13px] font-semibold tracking-[0.18em] text-white uppercase">
-            {antetitulo}
-          </p>
-        )}
-        <h1 className="mt-3 font-serif text-3xl leading-tight font-semibold tracking-tight text-balance text-white sm:text-4xl">
+      <div className="mx-auto w-full max-w-6xl px-6 pt-20 pb-12 sm:pb-16">
+        {antetitulo && <p className="mb-3 font-semibold">{antetitulo}</p>}
+        <h1 className="max-w-5xl font-serif text-[clamp(2.1rem,1.2rem+4.2vw,5rem)] leading-[1.04] font-semibold tracking-tight text-balance">
           {titulo}
         </h1>
-        {entradilla && (
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-balance text-white">
-            {entradilla}
-          </p>
-        )}
+        {entradilla && <p className="mt-5 max-w-2xl text-lg sm:text-xl">{entradilla}</p>}
       </div>
     </header>
   );

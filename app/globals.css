@@ -64,13 +64,24 @@ body {
   height: 100%;
   object-fit: cover;
 }
-/* El velo va por zonas: denso donde hay texto, casi nada arriba. */
-.escena::after {
+/* El velo va por zonas: denso donde hay texto, casi nada arriba. En `.velo`
+   queda detrás del contenido (que está en su propio contexto `isolate`). */
+.escena::after,
+.velo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
     linear-gradient(to top, rgb(28 43 35 / 0.92), rgb(28 43 35 / 0.62) 45%, transparent 88%),
+    linear-gradient(to right, rgb(28 43 35 / 0.5), transparent 75%);
+}
+/* -1px: al escalar la página, el borde de la foto asomaba bajo el velo. */
+.velo::after { z-index: -10; inset: -1px; }
+/* Las migas van arriba, donde suele haber cielo claro. */
+header.velo::after {
+  background:
+    linear-gradient(to bottom, rgb(28 43 35 / 0.72) 3.5rem, transparent 10rem),
+    linear-gradient(to top, rgb(28 43 35 / 0.92), rgb(28 43 35 / 0.66) 60%, transparent 100%),
     linear-gradient(to right, rgb(28 43 35 / 0.5), transparent 75%);
 }
 .escena-texto {

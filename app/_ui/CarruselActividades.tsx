@@ -108,7 +108,7 @@ export default function CarruselActividades({
     <section
       aria-roledescription="carrusel"
       aria-label={titulo}
-      className="mx-auto w-full max-w-5xl px-6 py-8"
+      className="mx-auto w-full max-w-6xl px-6 py-8"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -164,7 +164,7 @@ export default function CarruselActividades({
             aria-label={`${i + 1} de ${total}: ${a.titulo}`}
             className="w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-[46%]"
           >
-            <figure className="overflow-hidden rounded-2xl border border-verde/15 bg-white">
+            <figure>
               <Image
                 src={a.src}
                 alt={a.alt}
@@ -174,7 +174,7 @@ export default function CarruselActividades({
                 loading="lazy"
                 className="aspect-[3/2] w-full object-cover"
               />
-              <figcaption className="p-5">
+              <figcaption className="pt-4">
                 {a.href ? (
                   <Link
                     href={a.href}

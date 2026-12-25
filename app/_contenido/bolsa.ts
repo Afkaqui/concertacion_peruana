@@ -72,3 +72,30 @@ export function fechaLegible(iso: string): string {
   ];
   return `${d} de ${meses[m - 1]} de ${a}`;
 }
+
+/** ReliefWeb entrega los temas en inglés, y se imprimen en una página en español. */
+const TEMAS: Record<string, string> = {
+  Education: "Educación",
+  Gender: "Género",
+  Coordination: "Coordinación",
+  Health: "Salud",
+  Agriculture: "Agricultura",
+  "Climate Change and Environment": "Clima y medioambiente",
+  "Disaster Management": "Gestión de desastres",
+  "Food and Nutrition": "Alimentación y nutrición",
+  "Protection and Human Rights": "Protección y derechos humanos",
+  "Recovery and Reconstruction": "Recuperación y reconstrucción",
+  "Water Sanitation Hygiene": "Agua y saneamiento",
+};
+
+/**
+ * Lo que aporta el resumen, sin la coletilla «Convocatoria de cooperación en
+ * Perú» que añade el raspador y repite lo que ya dicen el área y la ubicación.
+ */
+export function detalle(c: Convocatoria): string {
+  const partes = c.resumen
+    .split(" · ")
+    .filter((p) => !p.startsWith("Convocatoria de cooperación en"))
+    .map((p) => TEMAS[p] ?? p);
+  return partes.join(" · ") || c.area || "";
+}

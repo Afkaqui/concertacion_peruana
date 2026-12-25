@@ -34,20 +34,20 @@ export default function Migas({ path }: { path: string }) {
       />
       <nav
         aria-label="Ruta de navegación"
-        className="mx-auto w-full max-w-3xl px-6 pt-6"
+        className="mx-auto w-full max-w-6xl px-6 pt-5"
       >
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gris-medio">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white">
           {items.map((m, i) => {
             const ultimo = i === items.length - 1;
             return (
               <li key={m.path} className="flex items-center gap-2">
                 {i > 0 && (
-                  <span aria-hidden="true" className="text-verde/50">
+                  <span aria-hidden="true" className="opacity-70">
                     ›
                   </span>
                 )}
                 {ultimo ? (
-                  <span aria-current="page" className="inline-flex min-h-8 items-center text-verde-profundo">
+                  <span aria-current="page" className="inline-flex min-h-8 items-center font-semibold">
                     {m.nombre}
                   </span>
                 ) : (
@@ -57,7 +57,7 @@ export default function Migas({ path }: { path: string }) {
                        24px que exige WCAG 2.2 para un objetivo táctil. No son
                        enlaces dentro de una frase, así que no les aplica la
                        excepción de los enlaces en línea. */
-                    className="inline-flex min-h-8 items-center underline-offset-4 hover:text-verde-profundo hover:underline focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:outline-none"
+                    className="inline-flex min-h-8 items-center underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
                   >
                     {m.nombre}
                   </Link>

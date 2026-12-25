@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Seccion } from "../_ui/Pagina";
+import { Seccion, BOTON, BOTON_LINEA } from "../_ui/Pagina";
 import Portada from "../_ui/Portada";
 import Image from "next/image";
-import Migas from "../_ui/Migas";
 import Revelar from "../_ui/Revelar";
 import IncrustadoRed from "../_ui/IncrustadoRed";
 import { metadataDe } from "../_contenido/rutas";
@@ -25,24 +24,23 @@ export default function Actualidad() {
   const hay = PUBLICACIONES.length > 0;
 
   return (
-    <div className="flex-1 bg-verde-claro pb-16">
-      <Migas path="/actualidad" />
+    <div className="flex-1 bg-white">
       <Portada
+        path="/actualidad"
         src="/portadas/actualidad.jpg"
-        antetitulo="Actualidad"
         titulo="Lo que venimos publicando"
         entradilla="Recogemos aquí lo más importante de lo que compartimos en nuestras redes."
       />
 
       {hay ? (
         <Seccion>
-          <Revelar as="ol" className="grid gap-5">
+          <Revelar as="ol" className="grid gap-14 sm:gap-20">
             {PUBLICACIONES.map((p) => {
               const red = REDES_INFO[p.red];
               return (
                 <li
                   key={p.slug}
-                  className="overflow-hidden rounded-2xl border border-verde/15 bg-white sm:flex"
+                  className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-12"
                 >
                   {p.imagen && (
                     <Image
@@ -50,18 +48,18 @@ export default function Actualidad() {
                       alt=""
                       width={900}
                       height={600}
-                      sizes="(min-width: 640px) 720px, 100vw"
+                      sizes="(min-width: 768px) 560px, 100vw"
                       loading="lazy"
                       /* self-start y proporción fija en TODOS los tamaños:
                          en una fila flex la imagen se estira a la altura de la
                          tarjeta, y al abrir el incrustado esa altura pasa de
                          217 px a 1007 px — la miniatura quedaba como una tira
                          vertical recortada. */
-                      className="aspect-[3/2] w-full self-start object-cover sm:w-56 sm:shrink-0"
+                      className="aspect-[3/2] w-full self-start object-cover"
                     />
                   )}
 
-                  <div className="p-6 sm:p-7">
+                  <div className="self-center">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gris-medio">
                     <span className="inline-flex items-center gap-1.5 font-medium text-verde-profundo">
                       <svg
@@ -79,17 +77,17 @@ export default function Actualidad() {
                     <time dateTime={p.fecha}>{fechaLegible(p.fecha)}</time>
                   </div>
 
-                  <h2 className="mt-3 font-serif text-xl leading-snug font-semibold text-balance text-verde-profundo">
+                  <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight sm:text-4xl font-semibold text-balance text-verde-profundo">
                     {p.titulo}
                   </h2>
-                  <p className="mt-2 text-gris-medio">{p.extracto}</p>
+                  <p className="mt-3 text-lg text-gris-medio">{p.extracto}</p>
 
                   <div className="mt-5 flex flex-wrap items-center gap-3">
                     <a
                       href={p.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center rounded-full bg-verde-profundo px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-grafito focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className={BOTON}
                     >
                       Ver en {red.nombre}
                     </a>
@@ -110,7 +108,7 @@ export default function Actualidad() {
            recogido nada aquí. Se envía al visitante donde el contenido existe,
            en lugar de dejar una página en blanco. */
         <Seccion>
-          <div className="rounded-2xl border border-verde/15 bg-white p-6 sm:p-8">
+          <div className="max-w-3xl">
             <p className="text-lg text-grafito">
               Publicamos nuestras actividades y comunicados en redes sociales.
               Aquí iremos recogiendo lo más importante; mientras tanto, puedes
@@ -124,7 +122,7 @@ export default function Actualidad() {
                     href={REDES_INFO[r].url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-verde/40 px-5 py-2.5 font-medium text-verde-profundo transition-colors hover:bg-verde-claro focus-visible:ring-2 focus-visible:ring-verde-profundo focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className={BOTON_LINEA}
                   >
                     <svg
                       viewBox="0 0 24 24"

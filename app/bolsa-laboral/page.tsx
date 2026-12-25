@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Seccion } from "../_ui/Pagina";
 import Portada from "../_ui/Portada";
-import Migas from "../_ui/Migas";
 import { metadataDe } from "../_contenido/rutas";
 import { obtenerConvocatorias } from "../_contenido/bolsa";
 import ListaConvocatorias from "./ListaConvocatorias";
@@ -26,11 +25,10 @@ export default async function BolsaLaboral() {
   const convocatorias = await obtenerConvocatorias();
 
   return (
-    <div className="flex-1 bg-verde-claro pb-16">
-      <Migas path="/bolsa-laboral" />
+    <div className="flex-1 bg-white">
       <Portada
-        src="/portadas/institucional.jpg"
-        antetitulo="Bolsa Laboral"
+        path="/bolsa-laboral"
+        src="/peru/piedra-inca.jpg"
         titulo="Oportunidades que comparten nuestros principios"
         entradilla="Reunimos convocatorias laborales y de voluntariado afines al Humanismo Teísta, la Democracia Participativa y la Concertación."
       />

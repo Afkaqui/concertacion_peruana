@@ -31,6 +31,7 @@ const SECCIONES = [
   { href: "/ideario", texto: "Ideario" },
   { href: "/partido", texto: "El Partido" },
   { href: "/actualidad", texto: "Actualidad" },
+  { href: "/bolsa-laboral", texto: "Bolsa Laboral" },
 ];
 
 const ANIO = 2026;
@@ -38,7 +39,7 @@ const ANIO = 2026;
 export default function PieDeSitio() {
   return (
     <footer className="bg-verde-profundo text-white">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-9 px-6 py-12 sm:py-14">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-9 px-6 py-12 sm:py-14">
         <div className="grid gap-9 sm:grid-cols-[1.4fr_1fr_1fr]">
           {/* Marca */}
           <div>
@@ -69,7 +70,7 @@ export default function PieDeSitio() {
 
           {/* Secciones */}
           <nav aria-label="Secciones del sitio">
-            <h2 className="text-[13px] font-semibold tracking-[0.18em] text-white/85 uppercase">
+            <h2 className="font-serif text-lg font-semibold">
               Secciones
             </h2>
             <ul className="mt-3 grid gap-1">
@@ -88,7 +89,7 @@ export default function PieDeSitio() {
 
           {/* Redes */}
           <nav aria-label="Redes sociales">
-            <h2 className="text-[13px] font-semibold tracking-[0.18em] text-white/85 uppercase">
+            <h2 className="font-serif text-lg font-semibold">
               Síguenos
             </h2>
             <ul className="mt-3 grid gap-1">
